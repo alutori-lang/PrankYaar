@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prank Yaar — Mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-page: #14141a;
+    --bg-base: #0a0a0a;
+    --bg-surface: #1a1a1a;
+    --bg-surface-2: #242428;
+    --primary: #FF4500;
+    --primary-glow: #FF6A33;
+    --secondary: #FF2E2E;
+    --success: #25D366;
+    --danger: #EB4335;
+    --text-primary: #FFFFFF;
+    --text-secondary: #A0A0A0;
+    --text-muted: #6b6b72;
+    --accent-gold: #FFD700;
+    --border: rgba(255, 255, 255, 0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #1a0d1f 0%, #14141a 50%, #0d1a14 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: white;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .page-header h1 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 900;
+    font-size: 42px;
+    background: linear-gradient(135deg, #FF4500, #FF2E2E);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -1px;
+  }
+
+  .page-header p {
+    color: var(--text-secondary);
+    font-size: 16px;
+    margin-top: 8px;
+  }
+
+  .mockups-container {
+    display: flex;
+    gap: 40px;
+    overflow-x: auto;
+    padding: 20px 40px 40px;
+    scroll-snap-type: x mandatory;
+    justify-content: flex-start;
+  }
+
+  .mockups-container::-webkit-scrollbar {
+    height: 8px;
+  }
+  .mockups-container::-webkit-scrollbar-track { background: #1a1a1a; border-radius: 4px; }
+  .mockups-container::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+
+  .phone-wrapper {
+    flex-shrink: 0;
+    scroll-snap-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .phone-label {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .phone-label span {
+    color: var(--primary);
+    font-weight: 800;
+    margin-right: 8px;
+  }
+
+  /* PHONE FRAME */
+  .phone {
+    width: 360px;
+    height: 760px;
+    background: #000;
+    border-radius: 48px;
+    padding: 10px;
+    box-shadow:
+      0 0 0 2px #2a2a2e,
+      0 25px 50px rgba(0, 0, 0, 0.6),
+      0 0 80px rgba(255, 69, 0, 0.08);
+    position: relative;
+  }
+
+  .screen {
+    width: 100%;
+    height: 100%;
+    background: var(--bg-base);
+    border-radius: 38px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Notch */
+  .notch {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 28px;
+    background: #000;
+    border-radius: 0 0 18px 18px;
+    z-index: 100;
+  }
+
+  /* Status Bar */
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 28px 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+    z-index: 10;
+  }
+
+  .status-right {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 11px;
+  }
+
+  .battery {
+    width: 24px;
+    height: 12px;
+    border: 1.5px solid white;
+    border-radius: 3px;
+    position: relative;
+    padding: 1px;
+  }
+  .battery::after {
+    content: '';
+    position: absolute;
+    right: -3px;
+    top: 3px;
+    width: 2px;
+    height: 4px;
+    background: white;
+    border-radius: 0 2px 2px 0;
+  }
+  .battery-fill {
+    width: 88%;
+    height: 100%;
+    background: white;
+    border-radius: 1px;
+  }
+
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0;
+  }
+
+  /* ═══════════════════════════════════════ */
+  /* MOCKUP 1: WELCOME / LANGUAGE             */
+  /* ═══════════════════════════════════════ */
+
+  .screen-welcome {
+    background: radial-gradient(circle at 50% 30%, rgba(255, 69, 0, 0.18) 0%, transparent 60%), var(--bg-base);
+  }
+
+  .welcome-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 32px 32px;
+    text-align: center;
+    height: 100%;
+  }
+
+  .logo-circle {
+    width: 110px;
+    height: 110px;
+    background: linear-gradient(135deg, #FF4500, #FF2E2E);
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52px;
+    margin-bottom: 24px;
+    box-shadow: 0 20px 40px rgba(255, 69, 0, 0.4);
+    transform: rotate(-8deg);
+  }
+
+  .app-name {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 900;
+    font-size: 40px;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #fff 0%, #ffab8a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .app-tagline {
+    color: var(--text-secondary);
+    font-size: 15px;
+    margin-top: 4px;
+    margin-bottom: 48px;
+    font-weight: 500;
+  }
+
+  .lang-buttons {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: auto;
+  }
+
+  .lang-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .lang-btn:hover {
+    background: rgba(255, 69, 0, 0.08);
+    border-color: var(--primary);
+  }
+
+  .lang-btn.punjabi {
+    font-family: 'Noto Sans Gurmukhi', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .lang-btn.urdu {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  .lang-btn.english {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .lang-btn .arrow {
+    color: var(--primary);
+    font-size: 20px;
+  }
+
+  .lang-btn .latin {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-left: 12px;
+  }
+
+  .welcome-footer {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 24px;
+    margin-bottom: 16px;
+  }
+
+  /* ═══════════════════════════════════════ */
+  /* MOCKUP 2: HOME                           */
+  /* ═══════════════════════════════════════ */
+
+  .screen-home {
+    background: var(--bg-base);
+    padding-bottom: 80px;
+  }
+
+  .home-header {
+    padding: 12px 20px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .home-header h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: white;
+  }
+
+  .home-header h2 .brand {
+    color: var(--primary);
+  }
+
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+    background: var(--bg-surface);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .greeting {
+    padding: 0 20px 20px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .greeting .emoji { font-size: 22px; }
+
+  .section-title {
+    padding: 0 20px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .trending-row {
+    display: flex;
+    gap: 14px;
+    padding: 0 20px 24px;
+    overflow-x: auto;
+  }
+
+  .trending-row::-webkit-scrollbar { display: none; }
+
+  .trend-card {
+    flex-shrink: 0;
+    width: 150px;
+    height: 200px;
+    border-radius: 18px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .trend-card.card-1 {
+    background: linear-gradient(135deg, #FF4500 0%, #991a00 100%);
+  }
+  .trend-card.card-2 {
+    background: linear-gradient(135deg, #FF2E6A 0%, #8a0033 100%);
+  }
+
+  .trend-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 70% 20%, rgba(255, 255, 255, 0.15), transparent 60%);
+  }
+
+  .trend-emoji {
+    font-size: 42px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .trend-info {
+    position: relative;
+    z-index: 1;
+  }
+
+  .trend-info h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    line-height: 1.1;
+  }
+
+  .trend-info .meta {
+    font-size: 11px;
+    opacity: 0.85;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    padding: 0 20px 24px;
+  }
+
+  .cat-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .cat-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+  }
+
+  .cat-icon {
+    font-size: 32px;
+    margin-bottom: 8px;
+  }
+
+  .cat-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+  }
+
+  .cta-button {
+    margin: 8px 20px 0;
+    background: linear-gradient(135deg, #FF4500, #FF2E2E);
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255, 69, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    padding: 14px 0 22px;
+    z-index: 5;
+  }
+
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .nav-item .icon {
+    font-size: 20px;
+    filter: grayscale(1);
+  }
+
+  .nav-item.active {
+    color: var(--primary);
+  }
+
+  .nav-item.active .icon {
+    filter: none;
+  }
+
+  /* ═══════════════════════════════════════ */
+  /* MOCKUP 3: DETAIL                         */
+  /* ═══════════════════════════════════════ */
+
+  .screen-detail {
+    background: var(--bg-base);
+  }
+
+  .detail-header {
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .back-btn {
+    width: 40px;
+    height: 40px;
+    background: var(--bg-surface);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  .hero-image {
+    margin: 8px 20px 0;
+    height: 220px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #FF4500 0%, #8B0000 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-image::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 30% 80%, rgba(255, 215, 0, 0.3), transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.2), transparent 50%);
+  }
+
+  .hero-emoji {
+    font-size: 110px;
+    z-index: 1;
+    filter: drop-shadow(0 10px 20px rgba(0,0,0,0.4));
+  }
+
+  .trending-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    padding: 6px 12px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-gold);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .detail-body {
+    padding: 24px 24px 120px;
+  }
+
+  .detail-body h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .detail-body .subtitle {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+
+  .rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .stars { color: var(--accent-gold); font-size: 14px; letter-spacing: 1px; }
+  .rating-number { font-weight: 700; font-size: 14px; }
+  .rating-count { color: var(--text-muted); font-size: 13px; }
+
+  .description {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    padding: 16px;
+    background: var(--bg-surface);
+    border-radius: 14px;
+    border-left: 3px solid var(--primary);
+    font-style: italic;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .meta-item {
+    background: var(--bg-surface);
+    border-radius: 12px;
+    padding: 14px 8px;
+    text-align: center;
+  }
+
+  .meta-item .label {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .meta-item .value {
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+  }
+
+  .detail-actions {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: linear-gradient(to top, var(--bg-base) 60%, transparent);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .preview-btn {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+    color: white;
+    cursor: pointer;
+  }
+
+  .prank-btn {
+    background: linear-gradient(135deg, #FF4500, #FF2E2E);
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(255, 69, 0, 0.4);
+    letter-spacing: 0.5px;
+  }
+
+  /* ═══════════════════════════════════════ */
+  /* MOCKUP 4: SETUP CALL                     */
+  /* ═══════════════════════════════════════ */
+
+  .screen-setup {
+    background: var(--bg-base);
+  }
+
+  .setup-header {
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .setup-header h2 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .setup-body {
+    padding: 24px;
+  }
+
+  .setup-body h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 28px;
+  }
+
+  .input-group {
+    margin-bottom: 20px;
+  }
+
+  .input-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .input-field {
+    width: 100%;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    color: white;
+    font-size: 15px;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .input-field .input-icon { font-size: 18px; }
+  .input-field input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    flex: 1;
+    font-size: 15px;
+    font-family: inherit;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 24px 0;
+  }
+
+  .radio-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .radio-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: var(--bg-surface);
+    border-radius: 12px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+  }
+
+  .radio-item.selected {
+    border-color: var(--primary);
+    background: rgba(255, 69, 0, 0.08);
+  }
+
+  .radio-circle {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--text-muted);
+    border-radius: 50%;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .radio-item.selected .radio-circle {
+    border-color: var(--primary);
+  }
+
+  .radio-item.selected .radio-circle::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    background: var(--primary);
+    border-radius: 50%;
+  }
+
+  .radio-text {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .tip-box {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: rgba(255, 215, 0, 0.08);
+    border-left: 3px solid var(--accent-gold);
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #e8d068;
+  }
+
+  .tip-box strong { color: var(--accent-gold); }
+
+  .start-btn {
+    margin-top: 28px;
+    background: linear-gradient(135deg, #FF4500, #FF2E2E);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: 1px;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255, 69, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  /* ═══════════════════════════════════════ */
+  /* MOCKUP 5: INCOMING CALL                  */
+  /* ═══════════════════════════════════════ */
+
+  .screen-call {
+    background: linear-gradient(180deg, #1a1a1a 0%, #000 100%);
+    color: white;
+  }
+
+  .call-status {
+    text-align: center;
+    padding: 60px 20px 20px;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .avatar-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0 20px;
+    position: relative;
+  }
+
+  .avatar {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3a2e2e, #5a3a2a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .avatar-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 180px;
+    height: 180px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  .avatar-ring.ring-2 {
+    width: 220px;
+    height: 220px;
+    border-color: rgba(255, 255, 255, 0.1);
+    animation-delay: 0.5s;
+  }
+
+  @keyframes pulse {
+    0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.7; }
+    100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0; }
+  }
+
+  .caller-info {
+    text-align: center;
+    padding: 20px;
+  }
+
+  .caller-name {
+    font-family: 'Poppins', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+  }
+
+  .caller-number {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 4px;
+  }
+
+  .caller-location {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .ringing-indicator {
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+  }
+
+  .ringing-dots span {
+    display: inline-block;
+    animation: bounce 1.4s infinite;
+  }
+  .ringing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .ringing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes bounce {
+    0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+    40% { transform: translateY(-4px); opacity: 1; }
+  }
+
+  .call-actions {
+    position: absolute;
+    bottom: 40px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-around;
+    padding: 0 30px;
+  }
+
+  .call-btn {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    transition: transform 0.15s;
+  }
+
+  .call-btn:hover { transform: scale(1.08); }
+
+  .call-btn.reject {
+    background: var(--danger);
+    animation: shakeLeft 1.5s infinite;
+  }
+
+  .call-btn.answer {
+    background: var(--success);
+    animation: shakeRight 1.5s infinite;
+  }
+
+  @keyframes shakeRight {
+    0%, 100% { transform: translateX(0) rotate(0); }
+    50% { transform: translateX(4px) rotate(8deg); }
+  }
+  @keyframes shakeLeft {
+    0%, 100% { transform: translateX(0) rotate(0); }
+    50% { transform: translateX(-4px) rotate(-8deg); }
+  }
+
+  .call-btn-label {
+    position: absolute;
+    bottom: -24px;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .call-btn-wrap {
+    position: relative;
+  }
+
+  .swipe-hint {
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>PRANK YAAR</h1>
+  <p>Shararti calls with your friends · 5 Screen Mockups</p>
+</div>
+
+<div class="mockups-container">
+
+  <!-- ══════════════════════════════════ -->
+  <!-- MOCKUP 1: WELCOME                   -->
+  <!-- ══════════════════════════════════ -->
+  <div class="phone-wrapper">
+    <div class="phone">
+      <div class="screen screen-welcome">
+        <div class="notch"></div>
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="status-right">
+            <span>●●●</span>
+            <span>4G</span>
+            <div class="battery"><div class="battery-fill"></div></div>
+          </div>
+        </div>
+        <div class="welcome-content">
+          <div class="logo-circle">📞</div>
+          <div class="app-name">PRANK YAAR</div>
+          <div class="app-tagline">Shararti calls • دوستوں کے ساتھ</div>
+
+          <div class="lang-buttons">
+            <div class="lang-btn punjabi">
+              <span>ਪੰਜਾਬੀ <span class="latin">Punjabi</span></span>
+              <span class="arrow">›</span>
+            </div>
+            <div class="lang-btn urdu">
+              <span>اردو <span class="latin">Urdu</span></span>
+              <span class="arrow">›</span>
+            </div>
+            <div class="lang-btn english">
+              <span>English</span>
+              <span class="arrow">›</span>
+            </div>
+          </div>
+
+          <div class="welcome-footer">By continuing you agree to prank responsibly 😈</div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label"><span>01</span> Welcome</div>
+  </div>
+
+  <!-- ══════════════════════════════════ -->
+  <!-- MOCKUP 2: HOME                      -->
+  <!-- ══════════════════════════════════ -->
+  <div class="phone-wrapper">
+    <div class="phone">
+      <div class="screen screen-home">
+        <div class="notch"></div>
+        <div class="status-bar">
+          <span>9:42</span>
+          <div class="status-right">
+            <span>●●●</span>
+            <span>4G</span>
+            <div class="battery"><div class="battery-fill"></div></div>
+          </div>
+        </div>
+        <div class="home-header">
+          <h2><span class="brand">Prank</span> Yaar</h2>
+          <div class="icon-btn">⚙️</div>
+        </div>
+        <div class="content">
+          <div class="greeting">Hi Ali! Ready to prank? <span class="emoji">😈</span></div>
+
+          <div class="section-title">🔥 TRENDING</div>
+          <div class="trending-row">
+            <div class="trend-card card-1">
+              <div class="trend-emoji">😡</div>
+              <div class="trend-info">
+                <h3>Gussa Wala<br>Abbu</h3>
+                <div class="meta">▶ 1:34 · 98k</div>
+              </div>
+            </div>
+            <div class="trend-card card-2">
+              <div class="trend-emoji">💍</div>
+              <div class="trend-info">
+                <h3>Rishta<br>Aunty</h3>
+                <div class="meta">▶ 2:10 · 72k</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-title">CATEGORIES</div>
+          <div class="categories-grid">
+            <div class="cat-card"><div class="cat-icon">👮</div><div class="cat-name">Police</div></div>
+            <div class="cat-card"><div class="cat-icon">💍</div><div class="cat-name">Rishta</div></div>
+            <div class="cat-card"><div class="cat-icon">🏦</div><div class="cat-name">Bank</div></div>
+            <div class="cat-card"><div class="cat-icon">🍕</div><div class="cat-name">Food</div></div>
+            <div class="cat-card"><div class="cat-icon">💰</div><div class="cat-name">Lottery</div></div>
+            <div class="cat-card"><div class="cat-icon">👨</div><div class="cat-name">Papa</div></div>
+          </div>
+
+          <div class="cta-button">
+            <span>▶</span>
+            <span>QUICK PRANK NOW</span>
+          </div>
+        </div>
+
+        <div class="bottom-nav">
+          <div class="nav-item active">
+            <div class="icon">🏠</div>
+            <span>Home</span>
+          </div>
+          <div class="nav-item">
+            <div class="icon">📞</div>
+            <span>Pranks</span>
+          </div>
+          <div class="nav-item">
+            <div class="icon">👤</div>
+            <span>Profile</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label"><span>02</span> Home</div>
+  </div>
+
+  <!-- ══════════════════════════════════ -->
+  <!-- MOCKUP 3: DETAIL                    -->
+  <!-- ══════════════════════════════════ -->
+  <div class="phone-wrapper">
+    <div class="phone">
+      <div class="screen screen-detail">
+        <div class="notch"></div>
+        <div class="status-bar">
+          <span>9:43</span>
+          <div class="status-right">
+            <span>●●●</span>
+            <span>4G</span>
+            <div class="battery"><div class="battery-fill"></div></div>
+          </div>
+        </div>
+        <div class="detail-header">
+          <div class="back-btn">‹</div>
+          <div class="icon-btn">⋮</div>
+        </div>
+        <div class="content">
+          <div class="hero-image">
+            <div class="trending-badge">⭐ TRENDING #1</div>
+            <div class="hero-emoji">😡</div>
+          </div>
+          <div class="detail-body">
+            <h1>Gussa Wala Abbu</h1>
+            <div class="subtitle">Angry father · Punjabi</div>
+            <div class="rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-number">4.9</span>
+              <span class="rating-count">· 12,453 reviews</span>
+            </div>
+            <div class="description">
+              "A father finds out you called his daughter and hung up. Now he's coming for you with his danda and his whole pind."
+            </div>
+            <div class="meta-grid">
+              <div class="meta-item">
+                <div class="label">Duration</div>
+                <div class="value">1:34</div>
+              </div>
+              <div class="meta-item">
+                <div class="label">Language</div>
+                <div class="value">Punjabi</div>
+              </div>
+              <div class="meta-item">
+                <div class="label">Age</div>
+                <div class="value">13+</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="detail-actions">
+          <div class="preview-btn">▶ Preview (10 sec)</div>
+          <div class="prank-btn">🎭 PRANK A FRIEND</div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label"><span>03</span> Detail</div>
+  </div>
+
+  <!-- ══════════════════════════════════ -->
+  <!-- MOCKUP 4: SETUP                     -->
+  <!-- ══════════════════════════════════ -->
+  <div class="phone-wrapper">
+    <div class="phone">
+      <div class="screen screen-setup">
+        <div class="notch"></div>
+        <div class="status-bar">
+          <span>9:44</span>
+          <div class="status-right">
+            <span>●●●</span>
+            <span>4G</span>
+            <div class="battery"><div class="battery-fill"></div></div>
+          </div>
+        </div>
+        <div class="setup-header">
+          <div class="back-btn">‹</div>
+          <h2>SETUP PRANK</h2>
+        </div>
+        <div class="content">
+          <div class="setup-body">
+            <h1>Who are you<br>pranking?</h1>
+
+            <div class="input-group">
+              <label class="input-label">Caller Name</label>
+              <div class="input-field">
+                <span class="input-icon">👤</span>
+                <input type="text" value="Abbu ji" />
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label">Caller Number (optional)</label>
+              <div class="input-field">
+                <span class="input-icon">📞</span>
+                <input type="text" value="+92 300 1234567" />
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <label class="input-label">Delay before call</label>
+            <div class="radio-list" style="margin-top: 12px;">
+              <div class="radio-item">
+                <div class="radio-circle"></div>
+                <div class="radio-text">Now (instant)</div>
+              </div>
+              <div class="radio-item selected">
+                <div class="radio-circle"></div>
+                <div class="radio-text">10 seconds</div>
+              </div>
+              <div class="radio-item">
+                <div class="radio-circle"></div>
+                <div class="radio-text">30 seconds</div>
+              </div>
+              <div class="radio-item">
+                <div class="radio-circle"></div>
+                <div class="radio-text">1 minute</div>
+              </div>
+            </div>
+
+            <div class="tip-box">
+              💡 <strong>Tip:</strong> Pick 30 sec, hand the phone to your friend, then watch the chaos!
+            </div>
+
+            <div class="start-btn">
+              <span>🎬</span>
+              <span>START PRANK</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone-label"><span>04</span> Setup</div>
+  </div>
+
+  <!-- ══════════════════════════════════ -->
+  <!-- MOCKUP 5: INCOMING CALL             -->
+  <!-- ══════════════════════════════════ -->
+  <div class="phone-wrapper">
+    <div class="phone">
+      <div class="screen screen-call">
+        <div class="notch"></div>
+        <div class="status-bar">
+          <span>9:45</span>
+          <div class="status-right">
+            <span>●●●</span>
+            <span>4G</span>
+            <div class="battery"><div class="battery-fill"></div></div>
+          </div>
+        </div>
+        <div class="call-status">Incoming Call</div>
+
+        <div class="avatar-wrap">
+          <div class="avatar-ring"></div>
+          <div class="avatar-ring ring-2"></div>
+          <div class="avatar">👨‍🦳</div>
+        </div>
+
+        <div class="caller-info">
+          <div class="caller-name">Abbu ji</div>
+          <div class="caller-number">+92 300 1234567</div>
+          <div class="caller-location">Mobile · Pakistan</div>
+        </div>
+
+        <div class="ringing-indicator">
+          <span class="ringing-dots"><span>♪</span> <span>♪</span> <span>♪</span></span>
+          RINGING
+          <span class="ringing-dots"><span>♪</span> <span>♪</span> <span>♪</span></span>
+        </div>
+
+        <div class="call-actions">
+          <div class="call-btn-wrap">
+            <div class="call-btn reject">✕</div>
+            <div class="call-btn-label">Decline</div>
+          </div>
+          <div class="call-btn-wrap">
+            <div class="call-btn answer">📞</div>
+            <div class="call-btn-label">Accept</div>
+          </div>
+        </div>
+
+        <div class="swipe-hint">swipe up for more options</div>
+      </div>
+    </div>
+    <div class="phone-label"><span>05</span> Fake Call</div>
+  </div>
+
+</div>
+
+</body>
+</html>
